@@ -2,7 +2,7 @@
 
 This repository contains the code for comparing nine product search configurations on the US portion of Amazon ESCI. It covers OpenSearch, Qdrant, Weaviate, Milvus, LanceDB Embedded, Vespa, PostgreSQL with pgvector, Turbopuffer and Pinecone.
 
-Start with [the methods and limitations](METHODS.md) or [the source guide](SETUP.md). This private review copy has its own history. You can inspect the evaluation and run the offline checks without the book repository, a dataset, a cloud account or a running engine.
+Start with [the eight-part article series](https://shreeshajagadeesh.substack.com/p/search-engine-evaluation-methodology), [the methods and limitations](METHODS.md) or [the source guide](SETUP.md). You can inspect the evaluation and run the offline checks without the book repository, a dataset, a cloud account or a running engine.
 
 ## Check a fresh clone
 
