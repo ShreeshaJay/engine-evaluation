@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<query-profile id="default">
+  <!-- Full-cardinality facets enumerate up to 300,000 groups. The default
+       10,000-group cost guard would reject this declared workload. -->
+  <field name="grouping.globalMaxGroups">600002</field>
+</query-profile>

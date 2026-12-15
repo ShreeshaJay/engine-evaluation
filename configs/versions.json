@@ -1,0 +1,131 @@
+{
+  "checked_date": "2026-11-26",
+  "status": "Study pins fixed on the checked date; execution status, runtime versions, image digests and SDK locks are recorded separately per engine in results. A listed pin alone does not establish installation or successful measurement.",
+  "engines": [
+    {
+      "engine": "OpenSearch",
+      "version": "3.10.1",
+      "release": "https://github.com/opensearch-project/OpenSearch/releases/tag/3.10.1",
+      "license": "Apache-2.0",
+      "documentation": "https://docs.opensearch.org/latest/search-plugins/search-pipelines/rerank-processor/"
+    },
+    {
+      "engine": "Vespa",
+      "version": "8.788.13",
+      "release": "https://github.com/vespa-engine/vespa/releases/tag/v8.788.13",
+      "license": "Apache-2.0",
+      "documentation": "https://docs.vespa.ai/en/ranking/onnx.html",
+      "license_source": "https://raw.githubusercontent.com/vespa-engine/vespa/v8.788.13/LICENSE"
+    },
+    {
+      "engine": "Qdrant",
+      "version": "1.20.2",
+      "release": "https://github.com/qdrant/qdrant/releases/tag/v1.20.2",
+      "license": "Apache-2.0",
+      "documentation": "https://qdrant.tech/documentation/search/hybrid-queries/"
+    },
+    {
+      "engine": "Weaviate",
+      "version": "1.41.0",
+      "release": "https://github.com/weaviate/weaviate/releases/tag/v1.41.0",
+      "license": "BSD-3-Clause outside wl; separate commercial license for wl enterprise features",
+      "license_source": "https://raw.githubusercontent.com/weaviate/weaviate/v1.41.0/LICENSE",
+      "scope": "community features only",
+      "documentation": "https://docs.weaviate.io/weaviate/model-providers/transformers/reranker"
+    },
+    {
+      "engine": "Milvus",
+      "version": "3.0.6",
+      "release": "https://github.com/milvus-io/milvus/releases/tag/v3.0.6",
+      "license": "Apache-2.0",
+      "documentation": "https://milvus.io/docs/full-text-search.md",
+      "license_source": "https://raw.githubusercontent.com/milvus-io/milvus/v3.0.6/LICENSE"
+    },
+    {
+      "engine": "LanceDB Embedded",
+      "version": "0.41.0",
+      "release": "https://github.com/lancedb/lancedb/releases/tag/v0.41.0",
+      "license": "Apache-2.0",
+      "documentation": "https://docs.lancedb.com/oss/v0-41-0/reranking/index.md",
+      "scope": "embedded open-source library, not Enterprise",
+      "license_source": "https://raw.githubusercontent.com/lancedb/lancedb/v0.41.0/LICENSE"
+    },
+    {
+      "engine": "Postgres with pgvector",
+      "postgres_version": "19.0",
+      "postgres_source": "https://www.postgresql.org/docs/19/admin.html",
+      "pgvector_version": "0.8.7",
+      "pgvector_commit": "f37c13f68b57d2c3472b2214fbcff699d6d34876",
+      "license": "PostgreSQL",
+      "license_source": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/LICENSE",
+      "documentation": "https://github.com/pgvector/pgvector",
+      "compatibility": "Check pgvector and optional pg_search against Postgres 19 before launch; document any supported-stable fallback"
+    },
+    {
+      "engine": "turbopuffer",
+      "version": "managed service: server version not exposed/pinnable",
+      "region": "gcp-us-east4",
+      "license": "hosted commercial terms",
+      "documentation": "https://turbopuffer.com/docs/reranking",
+      "version_policy": "pin SDK and schema; capture request date and exposed response version metadata"
+    },
+    {
+      "engine": "Pinecone",
+      "version": "managed service: server version not exposed/pinnable",
+      "api_version": "2026-07",
+      "region": "gcp/us-central1",
+      "license": "hosted commercial terms",
+      "documentation": "https://docs.pinecone.io/guides/indexes/create-an-index",
+      "version_policy": "pin API/SDK; verify Documents API availability in selected account and region"
+    }
+  ],
+  "optional_extension": {
+    "name": "ParadeDB pg_search",
+    "version": "0.27.1",
+    "release": "https://github.com/paradedb/paradedb/releases/tag/v0.27.1",
+    "license": "AGPL-3.0 reported by repository metadata",
+    "documentation": "https://www.paradedb.com/docs/concepts/full-text/overview",
+    "scope": "lexical extension only; vector retrieval remains pgvector",
+    "compatibility": "Install only if cleanly compatible; otherwise external BM25. Record component license file before redistribution."
+  },
+  "models": [
+    {
+      "name": "lightonai/DenseOn",
+      "revision": "cb9947ebccb33862d24e3c7ca2edb25e51acd887",
+      "source": "https://huggingface.co/lightonai/DenseOn",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "source": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+      "license": "Apache-2.0",
+      "license_source": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/raw/233902d25c440f23af6f7d6e94d2946bac0bee0a/README.md"
+    }
+  ],
+  "data": {
+    "source": "official ESCI only",
+    "esci_s": "prohibited; never open archive or sample",
+    "facets": [
+      "product_brand",
+      "product_color"
+    ],
+    "synthetic_fields": [
+      "synthetic_value",
+      "synthetic_in_stock"
+    ],
+    "synthetic_seed": 20261126,
+    "optional_categories": "MSEARCH_DATA/derived/esci-categories/categories.csv",
+    "category_policy": "skip until present; no classification"
+  },
+  "evidence_policy": "Documentation establishes candidate capabilities, not observed benchmark success. Check release-scoped docs/configurations during implementation. Record actual runtime versions and content digests.",
+  "dependency_license_notes": [
+    {
+      "component": "MinIO object storage in the Milvus standalone compose stack",
+      "version": "RELEASE.2024-12-18T13-15-44Z",
+      "license": "AGPL-3.0",
+      "source": "https://raw.githubusercontent.com/minio/minio/RELEASE.2024-12-18T13-15-44Z/LICENSE",
+      "qualification": "Milvus core Apache-2.0 does not describe every bundled dependency; this compose file uses a separately licensed MinIO image."
+    }
+  ]
+}

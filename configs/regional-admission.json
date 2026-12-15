@@ -1,0 +1,6 @@
+{
+  "turbopuffer": {"usage_cap_usd": 0.5},
+  "namespace_gb_upper_bound": 5,
+  "maximum_record_bytes_upper_bound": 6000,
+  "maximum_text_bytes_upper_bound": 2048
+}

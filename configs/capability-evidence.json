@@ -1,0 +1,1196 @@
+{
+  "checked_date": "2026-11-26",
+  "policy": "Documentation establishes capability availability, not measured correctness, latency, or operational reliability. Observed fixtures are separate evidence. No multi-node HA was tested.",
+  "entries": [
+    {
+      "engine": "opensearch",
+      "capability": "full_result_facets",
+      "classification": "native",
+      "evidence": "https://docs.opensearch.org/latest/aggregations/bucket/terms/",
+      "observation": "results/opensearch-facets.csv",
+      "qualification": "Single shard; sequential segment collection required for exact top bucket counts in this setup."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "cross_encoder",
+      "classification": "plugin",
+      "evidence": "https://docs.opensearch.org/latest/search-plugins/search-pipelines/rerank-processor/",
+      "observation": "results/opensearch-rerank-probe.json",
+      "qualification": "ML Commons ONNX model executes inside the engine; custom pinned model validated."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "blue_green_alias",
+      "classification": "native",
+      "evidence": "https://docs.opensearch.org/latest/im-plugin/index-alias/",
+      "observation": "results/opensearch-operations-fixture.json",
+      "qualification": "Atomic alias switch demonstrated on two synthetic documents; not a full-corpus migration benchmark."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "snapshot_restore",
+      "classification": "native",
+      "evidence": "https://docs.opensearch.org/latest/api-reference/snapshots/restore-snapshot/",
+      "observation": null,
+      "qualification": "Repository snapshots and restore documented; no disaster-recovery duration measured."
+    },
+    {
+      "engine": "qdrant",
+      "capability": "native_bm25",
+      "classification": "native",
+      "evidence": "https://qdrant.tech/documentation/search/text-search/full-text-search/",
+      "observation": "results/qdrant-fixture.json",
+      "qualification": "Qdrant 1.20 adds BM25 over scoring-enabled text payload indexes; no external tokenizer required."
+    },
+    {
+      "engine": "qdrant",
+      "capability": "late_interaction",
+      "classification": "native",
+      "evidence": "https://qdrant.tech/documentation/manage-data/vectors/",
+      "observation": "results/qdrant-operations-fixture.json",
+      "qualification": "Named vectors and multivectors are distinct capabilities; MaxSim supports late interaction."
+    },
+    {
+      "engine": "qdrant",
+      "capability": "snapshot_restore",
+      "classification": "native",
+      "evidence": "https://qdrant.tech/documentation/operations/snapshots/",
+      "observation": null,
+      "qualification": "Snapshot recovery documented; no multi-node disaster-recovery benchmark."
+    },
+    {
+      "engine": "pinecone",
+      "capability": "native_bm25",
+      "classification": "native",
+      "evidence": "https://docs.pinecone.io/guides/search/full-text-search",
+      "observation": "results/managed-smoke.json",
+      "qualification": "Documents API 2026-07; one ranking signal per search. Common hybrid uses two requests and client fusion."
+    },
+    {
+      "engine": "pinecone",
+      "capability": "synonyms",
+      "classification": "absent",
+      "evidence": "https://docs.pinecone.io/guides/search/full-text-search",
+      "observation": null,
+      "qualification": "Native synonym expansion explicitly unsupported. Dense semantic similarity is not a synonym-rule facility."
+    },
+    {
+      "engine": "pinecone",
+      "capability": "stemming",
+      "classification": "native",
+      "evidence": "https://docs.pinecone.io/guides/search/full-text-search/text-processing",
+      "observation": "results/pinecone-operations-fixture.json",
+      "qualification": "Opt-in per ranking field at index creation. Common configuration leaves stemming and stop-word removal off."
+    },
+    {
+      "engine": "pinecone",
+      "capability": "typo_tolerance",
+      "classification": "native",
+      "evidence": "https://docs.pinecone.io/guides/search/full-text-search/query-syntax",
+      "observation": "results/pinecone-operations-fixture.json",
+      "qualification": "Fuzzy operators in query_string; ordinary text scoring treats operator characters literally."
+    },
+    {
+      "engine": "pinecone",
+      "capability": "per_field_boosts",
+      "classification": "native",
+      "evidence": "https://docs.pinecone.io/guides/search/full-text-search/query-syntax",
+      "observation": "results/pinecone-operations-fixture.json",
+      "qualification": "Lucene field qualifiers and boosts; not evidence of shared-term-statistic BM25F."
+    },
+    {
+      "engine": "pinecone",
+      "capability": "blue_green_alias",
+      "classification": "native",
+      "evidence": "https://docs.pinecone.io/guides/data/namespace-aliases/manage-aliases",
+      "observation": "results/pinecone-operations-fixture.json",
+      "qualification": "API 2026-07 namespace aliases atomically repoint reads within one index; writes target the namespace directly."
+    },
+    {
+      "engine": "pinecone",
+      "capability": "cross_encoder",
+      "classification": "native",
+      "evidence": "https://docs.pinecone.io/models/bge-reranker-v2-m3",
+      "observation": "results/managed-adapter-smoke.json",
+      "qualification": "Vendor-hosted bge-reranker-v2-m3; different from the common MiniLM model; hardware undisclosed."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "native_bm25",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/fts",
+      "observation": "results/managed-adapter-smoke.json",
+      "qualification": "Pin word_v4 tokenizer, no stemming/stopword removal/ascii folding, max token length 254, k1=1.2,b=0.75,k3=8."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "full_result_facets",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/query",
+      "observation": "results/managed-adapter-smoke.json",
+      "qualification": "Native grouped counts, all key-ordered groups paginated before selecting the largest buckets; pagination and network are timed."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "business_boost",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/query",
+      "observation": "results/turbopuffer-operations-fixture.json",
+      "qualification": "Attribute, Saturate, Sum and Product compose numeric score functions; this study uses only a synthetic field."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "typo_tolerance",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/query",
+      "observation": "results/turbopuffer-operations-fixture.json",
+      "qualification": "Fuzzy substring filter requires fuzzy indexing; distinct from a BM25 token-analyzer rule."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "analyzer_change",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/write",
+      "observation": "results/turbopuffer-operations-fixture.json",
+      "qualification": "Full-text settings can rebuild online; queries retain previous settings during rebuild. New vector columns require a new namespace."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "multiple_vector_fields",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/write",
+      "observation": "results/turbopuffer-operations-fixture.json",
+      "qualification": "Up to eight vector columns fixed at namespace creation, with independent dimensions and types; filter indexes billed per vector column."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "cross_encoder",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/reranking",
+      "observation": "results/managed-adapter-smoke.json",
+      "qualification": "Vendor-hosted voyage/rerank-3-lite; not the common MiniLM model. Listed $0.02 per million tokens; query tokens repeat per candidate."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "cache_controls",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/warm-cache",
+      "observation": null,
+      "qualification": "Warm-cache hint is available; it is not a cache-eviction operation. Record reported cache temperature rather than claiming forced cold."
+    },
+    {
+      "engine": "milvus",
+      "capability": "native_bm25",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/full-text-search.md",
+      "observation": null,
+      "qualification": "Native BM25 function with declared analyzer; no shared external BM25 in the candidate adapter."
+    },
+    {
+      "engine": "milvus",
+      "capability": "typo_tolerance",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/keyword-match.md",
+      "observation": null,
+      "qualification": "Milvus 3.0 TEXT_MATCH_FUZZY filter; not automatically fuzzy BM25 scoring."
+    },
+    {
+      "engine": "milvus",
+      "capability": "synonyms",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/synonym-filter.md",
+      "observation": null,
+      "qualification": "Analyzer synonym filter can expand or normalize inline/file rules; full-corpus common track disables it."
+    },
+    {
+      "engine": "milvus",
+      "capability": "full_result_facets",
+      "classification": "client-side",
+      "evidence": "https://milvus.io/docs/search-aggregation.md",
+      "observation": null,
+      "qualification": "Search aggregation covers retained ANN results; study's full-universe contract uses a maintained exact sidecar on the serving VM."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "stemming",
+      "classification": "absent",
+      "evidence": "https://docs.weaviate.io/weaviate/api/graphql/search-operators",
+      "observation": null,
+      "qualification": "Current keyword-search documentation says stemming is unsupported; production adapter uses current gRPC, not the deprecated GraphQL transport."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "backup_restore",
+      "classification": "plugin",
+      "evidence": "https://docs.weaviate.io/deploy/configuration/backups",
+      "observation": null,
+      "qualification": "Backup modules include S3, GCS and Azure; incremental backups documented from 1.37. No restore-time benchmark."
+    },
+    {
+      "engine": "vespa",
+      "capability": "multi_phase_ranking",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/ranking/phased-ranking.html",
+      "observation": "results/vespa-fixture.json",
+      "qualification": "First, second and global phases are documented. The synthetic fixture exercises first/global phases with the shared ONNX model; no separate second-phase workload is measured."
+    },
+    {
+      "engine": "lancedb",
+      "capability": "native_bm25",
+      "classification": "native",
+      "evidence": "https://raw.githubusercontent.com/lancedb/lancedb/v0.41.0/python/python/lancedb/index.py",
+      "observation": "results/lancedb-fixture.json",
+      "qualification": "Pinned embedded FTS index supports analyzer options; common adapter disables stemming and stop-word removal."
+    },
+    {
+      "engine": "lancedb",
+      "capability": "partial_updates",
+      "classification": "native",
+      "evidence": "https://raw.githubusercontent.com/lancedb/lancedb/v0.41.0/python/python/lancedb/table.py",
+      "observation": "results/lancedb-fixture.json",
+      "qualification": "Partial-schema merge preserved omitted vectors, changed metadata, and restored missing color in the native three-document fixture. Full-document upsert and deletion also passed; full-corpus contention is measured separately."
+    },
+    {
+      "engine": "postgres",
+      "capability": "native_bm25_in_tested_stack",
+      "classification": "client-side",
+      "evidence": "https://github.com/paradedb/paradedb/releases/tag/v0.27.1",
+      "observation": null,
+      "qualification": "Current pg_search prebuilt packages stop at PostgreSQL 18; selected PostgreSQL 19 track uses shared external BM25. This is a stack compatibility choice, not a claim that PostgreSQL lacks BM25 extensions."
+    },
+    {
+      "engine": "pinecone",
+      "capability": "multiple_dense_fields_in_one_index",
+      "classification": "absent",
+      "evidence": "results/pinecone-operations-fixture.json",
+      "observation": "results/pinecone-operations-fixture.json",
+      "qualification": "Documents API 2026-07 rejects two dense_vector fields. A new 4d index plus rewrite succeeded; namespace aliases do not span indexes."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "late_interaction",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/query#late-interaction",
+      "observation": null,
+      "qualification": "Private beta requiring organization enablement; not enabled or measured in this account. Not a generally available capability claim."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "production_deployment",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/deploy/production",
+      "observation": null,
+      "qualification": "Current vendor production deployment requires Kubernetes. Study pins a one-node local K3s cluster on the shared CPU VM; no HA claim."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "native_rrf_fusion",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/query#reciprocal-rank-fusion",
+      "observation": "results/turbopuffer-operations-fixture.json",
+      "qualification": "Two synthetic documents, multi-query RRF with rank_constant=60 passed. Main corpus uses identical shared fusion for all engines."
+    },
+    {
+      "engine": "pinecone",
+      "capability": "snapshot_restore",
+      "classification": "native",
+      "evidence": "https://docs.pinecone.io/guides/indexes/backups-overview",
+      "observation": null,
+      "qualification": "Standard supports backups and scheduled retention, including schema-based document indexes according to current documentation. Restore inherits the schema and can target another region in the same cloud/project. Recent writes have a documented 15-minute inclusion limitation. No recovery duration or data-loss bound was tested.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "pinecone",
+      "capability": "observability",
+      "classification": "native",
+      "evidence": "https://docs.pinecone.io/guides/production/monitor-performance",
+      "observation": null,
+      "qualification": "Console performance metrics and Prometheus/Datadog integration; performance metrics and cost reports are separate."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "snapshot_restore",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/backups",
+      "observation": null,
+      "qualification": "Cross-region namespace copies offer independent storage; branching snapshots share storage. Automated backup scheduling is not provided. Only same-region two-document copy was exercised."
+    },
+    {
+      "engine": "qdrant",
+      "capability": "replication_and_scaling",
+      "classification": "native",
+      "evidence": "https://qdrant.tech/documentation/operations/distributed_deployment/",
+      "observation": null,
+      "qualification": "Distributed peers, replicated shards and Raft topology metadata are documented. Self-hosted shard placement and replica changes require explicit operations; managed Cloud automates more of this. No multi-node test."
+    },
+    {
+      "engine": "qdrant",
+      "capability": "observability",
+      "classification": "native",
+      "evidence": "https://qdrant.tech/documentation/ops-monitoring/monitoring/",
+      "observation": null,
+      "qualification": "Prometheus/OpenMetrics endpoint and telemetry are documented. Study telemetry additionally captures host/container memory; no production alerting deployment tested."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "replication_and_scaling",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/deploy/production/kubernetes/get-to-production",
+      "observation": null,
+      "qualification": "Kubernetes pod replicas and collection replication factors are distinct. Production guidance recommends at least three data replicas for availability; this experiment deliberately runs one node with no HA proof."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "observability",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/deploy/configuration/monitoring",
+      "observation": null,
+      "qualification": "Prometheus metrics include backup and asynchronous replication stages. No failure detection or alerting reliability measured."
+    },
+    {
+      "engine": "milvus",
+      "capability": "deployment_and_scale_up",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/scale-standalone.md",
+      "observation": null,
+      "qualification": "Standalone scale-up retains persistent volumes while replacing the container stack with updated configuration. It is a single-machine deployment, not a multi-node HA result."
+    },
+    {
+      "engine": "lancedb",
+      "capability": "horizontal_serving_cluster_in_embedded",
+      "classification": "absent",
+      "evidence": "https://docs.lancedb.com/oss/v0-41-0/basics/embedded-vs-enterprise.md",
+      "observation": null,
+      "qualification": "Embedded runs in the application process with local or object storage. Distributed serving, automatic maintenance and SQL aggregation belong to Enterprise, which is outside this benchmark."
+    },
+    {
+      "engine": "lancedb",
+      "capability": "full_result_facets",
+      "classification": "client-side",
+      "evidence": "https://docs.lancedb.com/oss/v0-41-0/basics/embedded-vs-enterprise.md",
+      "observation": "results/lancedb-facets.csv",
+      "qualification": "The tested Embedded library has no Enterprise SQL aggregation. An exact maintained client mirror supplies full-result facet counts and its time/memory are included."
+    },
+    {
+      "engine": "lancedb",
+      "capability": "read_freshness",
+      "classification": "native",
+      "evidence": "https://docs.lancedb.com/oss/v0-41-0/tables/consistency.md",
+      "observation": "results/lancedb-fixture.json",
+      "qualification": "read_consistency_interval=0 checks latest committed state. A separate native connection observed a partial update, and closing that peer preserved the first connection. Latest-version checks remain included in serving latency."
+    },
+    {
+      "engine": "lancedb",
+      "capability": "retained_version_restore",
+      "classification": "native",
+      "evidence": "https://docs.lancedb.com/oss/v0-41-0/basics/guarantees.md",
+      "observation": "results/lancedb-operations-fixture.json",
+      "qualification": "Retained table versions support checkout and restore; cleanup can remove history, and history cannot undo dropping a table. Version history is not an independent backup."
+    },
+    {
+      "engine": "vespa",
+      "capability": "observability",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/operations/self-managed/monitoring.html",
+      "observation": null,
+      "qualification": "Node and process metrics, aggregate JSON endpoints and Prometheus format are documented. No production monitoring or alerting reliability experiment."
+    },
+    {
+      "engine": "vespa",
+      "capability": "replication_and_scaling",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/operations/self-managed/multinode-systems.html",
+      "observation": null,
+      "qualification": "Content redundancy and separate administrative/stateless/stateful roles are configured in the application package. The one-node study has redundancy=1; no HA or distributed failover test."
+    },
+    {
+      "engine": "qdrant",
+      "capability": "cross_encoder",
+      "classification": "client-side",
+      "evidence": "https://qdrant.tech/course/beginners/module-6/ranking-and-reranking/",
+      "observation": null,
+      "qualification": "The documented text cross-encoder runs in the application on a shortlist; native vector rescoring and late interaction are separate capabilities. Study uses the shared ONNX model on the serving VM."
+    },
+    {
+      "engine": "qdrant",
+      "capability": "native_fusion",
+      "classification": "native",
+      "evidence": "https://qdrant.tech/documentation/search/hybrid-queries/",
+      "observation": "results/qdrant-operations-fixture.json",
+      "qualification": "Query API prefetch supports RRF and distribution-based score fusion. This study also uses a common client fusion path; its latency is not native-fusion latency. Tiny fixture verifies RRF; distribution-based fusion remains documentation-only."
+    },
+    {
+      "engine": "qdrant",
+      "capability": "business_boost",
+      "classification": "native",
+      "evidence": "https://qdrant.tech/documentation/search/hybrid-queries/",
+      "observation": "results/qdrant-operations-fixture.json",
+      "qualification": "Formula rescoring combines scores and payload-derived expressions after prefetch. The operational fixture uses only a synthetic numeric boost."
+    },
+    {
+      "engine": "qdrant",
+      "capability": "stemming",
+      "classification": "native",
+      "evidence": "https://qdrant.tech/documentation/manage-data/indexing/",
+      "observation": "results/qdrant-operations-fixture.json",
+      "qualification": "Full-text indexes offer Snowball stemming and stopword control. Both are disabled for the shared lexical baseline; enabling them changes index/query analysis."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "cross_encoder",
+      "classification": "plugin",
+      "evidence": "https://docs.weaviate.io/weaviate/model-providers/transformers/reranker",
+      "observation": null,
+      "qualification": "reranker-transformers calls a separately hosted model service. The original study run used the shared ONNX model through a local compatible sidecar on the same VM after equivalence passed; the clean confirmation retains that model and repeats its equivalence guard. This integration is not offered on Weaviate Cloud instances."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "native_bm25",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/weaviate/search",
+      "observation": null,
+      "qualification": "Keyword search uses BM25F and supports property weights. Main benchmark concatenates title and brand into one field; the study does not claim a measured multi-field quality gain."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "native_fusion",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/weaviate/search/hybrid",
+      "observation": null,
+      "qualification": "Hybrid queries support relative-score and rank-based fusion. Common client fusion is measured separately from this documented native option."
+    },
+    {
+      "engine": "vespa",
+      "capability": "cross_encoder",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/ranking/phased-ranking.html",
+      "observation": "results/vespa-rerank-probe.json",
+      "qualification": "Shared ONNX model executes in the stateless container global phase. Three development queries with 50 replayed candidates each matched the pinned CPU reference within 7.63e-6 before held-out reranking. The frozen native configuration uses fixed 512-token tensors; client batches pad dynamically.",
+      "checked_date": "2026-12-01"
+    },
+    {
+      "engine": "vespa",
+      "capability": "business_boost",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/ranking/phased-ranking.html",
+      "observation": "results/vespa-operations-fixture.json",
+      "qualification": "A rank expression using a synthetic numeric attribute changed ordering in a two-document fixture. No real business signal or production relevance claim."
+    },
+    {
+      "engine": "milvus",
+      "capability": "cross_encoder",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/tei-ranker.md",
+      "observation": null,
+      "qualification": "Model-ranker Function invokes an external TEI-compatible service from the engine. Physical inference is in the local CPU sidecar, not the Milvus process; the same ONNX model and equivalence gate apply."
+    },
+    {
+      "engine": "lancedb",
+      "capability": "cross_encoder",
+      "classification": "client-side",
+      "evidence": "https://raw.githubusercontent.com/lancedb/lancedb/v0.41.0/python/python/lancedb/rerankers/cross_encoder.py",
+      "observation": null,
+      "qualification": "Embedded exposes a Python CrossEncoderReranker hook calling sentence-transformers in the application process. Study uses the shared ONNX runtime client-side, not a vendor-hosted service or distinct database inference process."
+    },
+    {
+      "engine": "postgres",
+      "capability": "cross_encoder",
+      "classification": "client-side",
+      "evidence": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+      "observation": null,
+      "qualification": "The tested Postgres plus pgvector stack supplies vector retrieval, not a text cross-encoder runtime. Application code runs the common ONNX model; third-party model-serving extensions are outside the tested stack."
+    },
+    {
+      "engine": "postgres",
+      "capability": "snapshot_restore",
+      "classification": "native",
+      "evidence": "https://www.postgresql.org/docs/19/backup.html",
+      "observation": null,
+      "qualification": "SQL dumps, filesystem/base backups and continuous WAL archiving are documented. No recovery-time or data-loss objective is measured by this single-node experiment."
+    },
+    {
+      "engine": "postgres",
+      "capability": "replication_and_scaling",
+      "classification": "native",
+      "evidence": "https://www.postgresql.org/docs/19/warm-standby.html",
+      "observation": null,
+      "qualification": "Physical streaming replication offers asynchronous and synchronous choices and read-only standby queries. The study has one primary and no standby; HA and linear read scaling are not measured."
+    },
+    {
+      "engine": "postgres",
+      "capability": "observability",
+      "classification": "native",
+      "evidence": "https://www.postgresql.org/docs/19/monitoring-stats.html",
+      "observation": null,
+      "qualification": "Postgres exposes activity and cumulative statistics through system views. The study also records host/container telemetry; it does not deploy or validate production alerting."
+    },
+    {
+      "engine": "milvus",
+      "capability": "snapshot_restore",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/snapshots.md",
+      "observation": null,
+      "qualification": "Milvus 3 snapshots retain manifests and referenced files and restore to a new collection in the same cluster. They are not independent disaster-recovery copies. No snapshot latency or recovery guarantees were measured."
+    },
+    {
+      "engine": "milvus",
+      "capability": "independent_backup",
+      "classification": "plugin",
+      "evidence": "https://milvus.io/docs/snapshot-backup-and-restore.md",
+      "observation": null,
+      "qualification": "The separate Milvus Backup utility exports a backup bundle to configured object storage. Its deployment, compatibility and storage charges are separate from the single-node engine benchmark."
+    },
+    {
+      "engine": "milvus",
+      "capability": "replication_and_scaling",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/replica.md",
+      "observation": null,
+      "qualification": "Distributed query nodes can hold replica groups of loaded segments. The single-node standalone study has no separate failure domains and does not measure distributed availability or scale-out."
+    },
+    {
+      "engine": "vespa",
+      "capability": "document_backup_export",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/writing/visiting.html",
+      "observation": null,
+      "qualification": "Visiting exports or streams documents for backup, reprocessing and cluster cloning. This requires an externally retained copy and restoration workflow; the self-hosted benchmark does not claim Vespa Cloud automated backups."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "filtered_vector_execution",
+      "classification": "native",
+      "evidence": "https://docs.opensearch.org/latest/vector-search/filter-search-knn/index/",
+      "observation": null,
+      "qualification": "Inline Faiss k-NN filters participate during retrieval, with exact fallback available. This adapter does not use an outer post_filter. The independent exact reference still determines measured recall."
+    },
+    {
+      "engine": "qdrant",
+      "capability": "filtered_vector_execution",
+      "classification": "native",
+      "evidence": "https://qdrant.tech/documentation/search-design/vector-search-filtering/",
+      "observation": null,
+      "qualification": "Payload indexes precede ingestion. Planner can score a small matching set directly or traverse filter-aware HNSW; the study leaves optional ACORN off unless a documented development-only change is needed."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "filtered_vector_execution",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/weaviate/concepts/filtering",
+      "observation": null,
+      "qualification": "The study explicitly selects ACORN with a filter allow-list. Restrictive filters can trigger the documented flat-search cutoff; no claim that every request traverses HNSW."
+    },
+    {
+      "engine": "milvus",
+      "capability": "filtered_vector_execution",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/filtered-search.md",
+      "observation": null,
+      "qualification": "Standard scalar filtering restricts ANN eligibility. The adapter does not request iterative filtering; main search uses the pinned Bounded consistency setting."
+    },
+    {
+      "engine": "lancedb",
+      "capability": "filtered_vector_execution",
+      "classification": "native",
+      "evidence": "https://raw.githubusercontent.com/lancedb/lancedb/v0.41.0/python/python/lancedb/query.py",
+      "observation": "results/lancedb-fixture.json",
+      "qualification": "The pinned query API exposes prefilter and postfilter modes. The study explicitly sets prefilter=True before vector search; it does not discard ineligible hits only after top-k."
+    },
+    {
+      "engine": "postgres",
+      "capability": "filtered_vector_execution",
+      "classification": "native",
+      "evidence": "https://github.com/pgvector/pgvector/blob/v0.8.7/README.md",
+      "observation": null,
+      "qualification": "Approximate-index filtering occurs after scanned candidates. The study enables strict-order iterative scans, capped at 200000 tuples, so scanning can continue for matching hits. The SQL planner may instead choose an exact scalar-index plan."
+    },
+    {
+      "engine": "vespa",
+      "capability": "filtered_vector_execution",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/querying/approximate-nn-hnsw.html",
+      "observation": null,
+      "qualification": "The configured nearestNeighbor query is intersected with scalar predicates. Documented defaults use prefiltering, with planner thresholds controlling approximate versus exact work; postfiltering is separately configurable."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "filtered_vector_execution",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/query",
+      "observation": null,
+      "qualification": "Scalar filters are sent in the same provider query as ANN ranking. The API returns eligible ranked rows; the study cannot inspect the private execution plan and does not infer a specific internal filter algorithm."
+    },
+    {
+      "engine": "pinecone",
+      "capability": "filtered_vector_execution",
+      "classification": "native",
+      "evidence": "https://docs.pinecone.io/guides/search/filter-by-metadata",
+      "observation": null,
+      "qualification": "Metadata and text-match filters are sent with the Documents API search. The study measures returned eligibility and recall; it cannot inspect the managed execution plan."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "native_fusion",
+      "classification": "native",
+      "evidence": "https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/index/",
+      "observation": null,
+      "qualification": "The engine offers score normalization/combination and rank-based RRF. Common comparison runs replay two branches and fuse in client code; they are not native-fusion performance measurements."
+    },
+    {
+      "engine": "vespa",
+      "capability": "multiple_vector_fields",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/querying/nearest-neighbor-search.html",
+      "observation": "results/vespa-operations-fixture.json",
+      "qualification": "Two-document fixture added and backfilled a 4-dimensional field while preserving a 3-dimensional field. Mixed tensors and MaxSim are separate documented capabilities, not measured here."
+    },
+    {
+      "engine": "vespa",
+      "capability": "typo_tolerance",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/querying/text-matching.html",
+      "observation": null,
+      "qualification": "Fuzzy matching is available on string attributes with edit-distance and optional prefix semantics. This does not mean the common text-field BM25 run automatically corrects misspellings."
+    },
+    {
+      "engine": "milvus",
+      "capability": "candidate_bucket_aggregation",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/search-aggregation.md",
+      "observation": null,
+      "qualification": "Milvus 3 Search Aggregation counts retained ANN/grouping candidates. Its documentation explicitly excludes exact full-collection aggregation; those bucket counts do not satisfy this study full-result facet contract."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "stemming",
+      "classification": "native",
+      "evidence": "results/opensearch-operations-fixture.json",
+      "observation": "results/opensearch-operations-fixture.json",
+      "qualification": "English analyzer matched run to running; two synthetic documents only, not catalog migration performance."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "synonyms",
+      "classification": "native",
+      "evidence": "results/opensearch-operations-fixture.json",
+      "observation": "results/opensearch-operations-fixture.json",
+      "qualification": "Inline tee/shirt synonym analyzer; two synthetic documents only, not catalog migration performance."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "typo_tolerance",
+      "classification": "native",
+      "evidence": "results/opensearch-operations-fixture.json",
+      "observation": "results/opensearch-operations-fixture.json",
+      "qualification": "Fuzzy match with a transposition and edit-distance bound 1; two synthetic documents only, not catalog migration performance."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "per_field_boosts",
+      "classification": "native",
+      "evidence": "results/opensearch-operations-fixture.json",
+      "observation": "results/opensearch-operations-fixture.json",
+      "qualification": "Multi-match best_fields title^4 plus brand; not labelled BM25F; two synthetic documents only, not catalog migration performance."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "business_boost",
+      "classification": "native",
+      "evidence": "results/opensearch-operations-fixture.json",
+      "observation": "results/opensearch-operations-fixture.json",
+      "qualification": "Function-score synthetic numeric field; two synthetic documents only, not catalog migration performance."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "field_and_vector_dimension_addition",
+      "classification": "native",
+      "evidence": "results/opensearch-operations-fixture.json",
+      "observation": "results/opensearch-operations-fixture.json",
+      "qualification": "Added keyword and second vector field of dimension 4 beside dimension 3; two synthetic documents only, not catalog migration performance."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "analyzer_change_requires_reindex",
+      "classification": "native",
+      "evidence": "results/opensearch-operations-fixture.json",
+      "observation": "results/opensearch-operations-fixture.json",
+      "qualification": "Changing an existing field analyzer rejected with HTTP 400; two synthetic documents only, not catalog migration performance."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "bm25f",
+      "classification": "native",
+      "evidence": "https://docs.opensearch.org/latest/query-dsl/full-text/combined-fields/",
+      "observation": null,
+      "qualification": "combined_fields implements BM25F since 3.2 with shared analysis across text fields. Documentation evidence only: the separate field-boost fixture used multi_match, not combined_fields."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "late_interaction",
+      "classification": "plugin",
+      "evidence": "https://opensearch.org/blog/boost-search-relevance-with-late-interaction-models/",
+      "observation": null,
+      "qualification": "Since 3.3, lateInteractionScore performs token-vector MaxSim through script scoring over stored source arrays. Requires supplied token vectors; not a measured multi-vector ANN index or a reranking quality result in this study."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "observability",
+      "classification": "native",
+      "evidence": "https://docs.opensearch.org/latest/api-reference/nodes-apis/nodes-stats/",
+      "observation": null,
+      "qualification": "Nodes Stats exposes index, process, JVM, filesystem, thread-pool and pressure metrics. Available instrumentation does not repair the recorded study telemetry gap."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "replication_and_scaling",
+      "classification": "native",
+      "evidence": "https://docs.opensearch.org/latest/search-plugins/searching-data/search-shard-routing/",
+      "observation": null,
+      "qualification": "Primary and replica shards distribute reads through shard routing and adaptive replica selection. Main experiment has one primary and zero replicas; no multi-node failover or scale-out test."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "bm25f",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/weaviate/concepts/search/keyword-search",
+      "observation": null,
+      "qualification": "Documented BM25F ranks across multiple fields with property weights. Main lexical comparison uses the common concatenated title and brand text; no separate BM25F quality ablation."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "late_interaction",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/weaviate/tutorials/multi-vector-embeddings",
+      "observation": null,
+      "qualification": "Multi-vector embeddings are supported from 1.29. The shared 768-dimensional single-vector benchmark does not measure token-vector retrieval or its memory cost."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "typo_tolerance",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/weaviate/config-refs/collections",
+      "observation": null,
+      "qualification": "Trigram tokenization enables approximate lexical matching through overlapping character trigrams. It changes index/filter semantics and is not an edit-distance option in the main word-tokenized benchmark."
+    },
+    {
+      "engine": "postgres",
+      "capability": "stemming",
+      "classification": "native",
+      "evidence": "https://www.postgresql.org/docs/19/textsearch-dictionaries.html",
+      "observation": null,
+      "qualification": "Built-in full-text search supports Snowball and Ispell dictionary pipelines. This is distinct from the external BM25 lexical baseline used with the pinned pgvector stack."
+    },
+    {
+      "engine": "postgres",
+      "capability": "synonyms",
+      "classification": "native",
+      "evidence": "https://www.postgresql.org/docs/19/textsearch-dictionaries.html",
+      "observation": null,
+      "qualification": "Built-in full-text search supports synonym and thesaurus dictionaries. These do not automatically modify the study external BM25 index."
+    },
+    {
+      "engine": "postgres",
+      "capability": "typo_tolerance",
+      "classification": "plugin",
+      "evidence": "https://www.postgresql.org/docs/19/pgtrgm.html",
+      "observation": null,
+      "qualification": "The supplied pg_trgm extension provides indexed trigram similarity. It is a separate query/index path from pgvector and the external BM25 baseline; no typo-quality benchmark."
+    },
+    {
+      "engine": "lancedb",
+      "capability": "typo_tolerance",
+      "classification": "native",
+      "evidence": "https://raw.githubusercontent.com/lancedb/lancedb/v0.41.0/python/python/lancedb/query.py",
+      "observation": null,
+      "qualification": "Pinned MatchQuery exposes edit-distance fuzziness, prefix_length and max_expansions. Main lexical benchmark uses exact terms; no fuzzy-quality ablation."
+    },
+    {
+      "engine": "lancedb",
+      "capability": "per_field_boosts",
+      "classification": "native",
+      "evidence": "https://raw.githubusercontent.com/lancedb/lancedb/v0.41.0/python/python/lancedb/query.py",
+      "observation": null,
+      "qualification": "Pinned MatchQuery provides a column and score boost, with BooleanQuery composition. This does not establish shared-statistic BM25F scoring."
+    },
+    {
+      "engine": "lancedb",
+      "capability": "multiple_vector_fields",
+      "classification": "native",
+      "evidence": "https://raw.githubusercontent.com/lancedb/lancedb/v0.41.0/python/python/lancedb/query.py",
+      "observation": "results/lancedb-operations-fixture.json",
+      "qualification": "Two-document fixture added and backfilled a second four-dimensional vector column while retaining and searching the original three-dimensional column. This is not a full-corpus model migration or proof of a particular MaxSim implementation."
+    },
+    {
+      "engine": "vespa",
+      "capability": "stemming",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/linguistics/linguistics-opennlp.html",
+      "observation": "results/vespa-operations-fixture.json",
+      "qualification": "Default English kStem matched shirts to indexed shirt after a new-schema refeed; running/run did not conflate in the preserved failed control. Main catalog uses stemming none. No exhaustive morphology claim."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "blue_green_alias",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/weaviate/manage-collections/collection-aliases",
+      "observation": "results/weaviate-operations-fixture.json",
+      "qualification": "Collection aliases route object operations and searches to a replaceable target from 1.32; schema changes require the actual collection name. No full-catalog migration or concurrent availability benchmark."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "multiple_vector_fields",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/weaviate/config-refs/collections",
+      "observation": "results/weaviate-operations-fixture.json",
+      "qualification": "Named vectors can be added after collection creation and explicitly backfilled. Changing an existing vector configuration can require collection migration."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "analyzer_change",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/weaviate/config-refs/collections",
+      "observation": "results/weaviate-operations-fixture.json",
+      "qualification": "New properties can be added; existing property definitions are immutable. Reimport or collection migration is required for relevant tokenization changes; alias swaps do not perform backfill."
+    },
+    {
+      "engine": "weaviate",
+      "capability": "full_result_facets",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/weaviate/search/aggregate",
+      "observation": "results/weaviate-facets.csv",
+      "qualification": "Aggregate over_all supports filters and grouped counts. Adapter issues separate disjunctive queries over the full canonical lexical/filter universe, not nearest-neighbor top-k candidates."
+    },
+    {
+      "engine": "postgres",
+      "capability": "full_result_facets",
+      "classification": "native",
+      "evidence": "https://www.postgresql.org/docs/19/queries-table-expressions.html",
+      "observation": "results/postgres-facets.csv",
+      "qualification": "SQL WHERE, GROUP BY and aggregate counts implement the complete canonical lexical/filter universe. The adapter issues separate disjunctive facet queries; count correctness requires the measurement artifact."
+    },
+    {
+      "engine": "postgres",
+      "capability": "per_field_boosts",
+      "classification": "native",
+      "evidence": "https://www.postgresql.org/docs/19/textsearch-controls.html",
+      "observation": null,
+      "qualification": "setweight labels text sections for native full-text ranking. ts_rank weights are not BM25F, and the study external BM25 baseline does not use native tsvector ranking."
+    },
+    {
+      "engine": "vespa",
+      "capability": "native_bm25",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/reference/ranking/rank-features.html",
+      "observation": "results/vespa-fixture.json",
+      "qualification": "Native lexical membership was verified in the three-document fixture. Full-catalog comparison uses the shared title-and-brand text field."
+    },
+    {
+      "engine": "vespa",
+      "capability": "per_field_boosts",
+      "classification": "native",
+      "evidence": "https://learn.vespa.ai/ranking-fundamentals/built-in-functions/",
+      "observation": "results/vespa-operations-fixture.json",
+      "qualification": "Two-document fixture verified 4*bm25(title)+bm25(text) with terms searching both fields. Weighted independent field scores are not shared-statistic BM25F."
+    },
+    {
+      "engine": "vespa",
+      "capability": "full_result_facets",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/querying/grouping.html",
+      "observation": "results/vespa-facets.csv",
+      "qualification": "Grouping expressions aggregate over matches; the adapter uses the full canonical lexical/filter universe, with explicit group limits. ANN candidate grouping is a different universe."
+    },
+    {
+      "engine": "lancedb",
+      "capability": "stemming",
+      "classification": "native",
+      "evidence": "https://raw.githubusercontent.com/lancedb/lancedb/v0.41.0/python/python/lancedb/index.py",
+      "observation": "results/lancedb-operations-fixture.json",
+      "qualification": "Native fixture replaced the FTS index with stemming enabled and verified run matched running. Replacement is documented as non-atomic; no availability benchmark. Main lexical setup keeps stemming disabled."
+    },
+    {
+      "engine": "qdrant",
+      "capability": "full_result_facets",
+      "classification": "native",
+      "evidence": "https://qdrant.tech/documentation/manage-data/payload/",
+      "observation": "results/qdrant-facets.csv",
+      "qualification": "Payload facets support filters and exact counts. Main adapter requests exact=true and counts the full canonical lexical/filter universe; default approximate counts are not used."
+    },
+    {
+      "engine": "milvus",
+      "capability": "multiple_vector_fields",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/add-fields-to-an-existing-collection.md",
+      "observation": "results/milvus-operations-fixture.json",
+      "qualification": "Nullable vector fields can be added in place from 2.6.18 and explicitly backfilled. Existing entities have NULL until written and are skipped by searches on the new field."
+    },
+    {
+      "engine": "milvus",
+      "capability": "blue_green_alias",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/manage-aliases.md",
+      "observation": "results/milvus-operations-fixture.json",
+      "qualification": "Collection aliases can be reassigned after a replacement collection has been indexed and loaded. No full-catalog migration or concurrent availability benchmark."
+    },
+    {
+      "engine": "milvus",
+      "capability": "late_interaction",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/array-of-structs.md",
+      "observation": null,
+      "qualification": "StructArray EmbeddingList search uses MAX_SIM-family metrics to return parent entities. This differs from element-level chunk search and from several independent named vector fields; unmeasured in this single-vector study."
+    },
+    {
+      "engine": "milvus",
+      "capability": "native_fusion",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/multi-vector-search.md",
+      "observation": null,
+      "qualification": "Hybrid search combines multiple ANN branches using RRF or weighted rankers. Main comparative results use the common client fusion, so native fusion performance is not inferred."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "observability",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/query",
+      "observation": null,
+      "qualification": "Query responses expose cache temperature/hit ratio, server-total time and query-execution time. These are provider-reported diagnostics; physical RAM and index footprint remain undisclosed."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "replication_and_scaling",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/guarantees",
+      "observation": null,
+      "qualification": "Provider documents durable object-storage writes and automatic scaling of query and indexing nodes. This is a managed architecture claim, not a tested failover result; no customer replica count is configured."
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "per_field_boosts",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/query",
+      "observation": "results/turbopuffer-operations-fixture.json",
+      "qualification": "BM25 clauses may be combined with Sum and Max and weighted per field. The tiny operational check does not establish shared-statistic BM25F."
+    },
+    {
+      "engine": "vespa",
+      "capability": "late_interaction",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/rag/embedding.html",
+      "observation": null,
+      "qualification": "ColBERT token tensors can be scored with MaxSim variants expressed in ranking tensor computations. No token-vector embeddings or quality/performance measurements are part of this single-vector benchmark."
+    },
+    {
+      "engine": "qdrant",
+      "capability": "multiple_vector_fields",
+      "classification": "native",
+      "evidence": "https://qdrant.tech/documentation/manage-data/collections/",
+      "observation": "results/qdrant-operations-fixture.json",
+      "qualification": "Named vector definitions can be added or removed from 1.18. Existing points require explicit vector backfill; named-field changes differ from migrating an unnamed-vector collection."
+    },
+    {
+      "engine": "qdrant",
+      "capability": "blue_green_alias",
+      "classification": "native",
+      "evidence": "https://api.qdrant.tech/api-reference/aliases/update-aliases",
+      "observation": "results/qdrant-operations-fixture.json",
+      "qualification": "Alias actions support switching a logical collection name to a prepared replacement. Workflow evidence does not measure full-catalog migration or concurrent availability."
+    },
+    {
+      "engine": "milvus",
+      "capability": "stemming",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/choose-the-right-analyzer-for-your-use-case.md",
+      "observation": "results/milvus-operations-fixture.json",
+      "qualification": "English analysis adds stemming and stop-word removal; the main benchmark uses the recorded standard analyzer. Analyzer endpoint comparisons are separate from changing an existing indexed field."
+    },
+    {
+      "engine": "lancedb",
+      "capability": "observability",
+      "classification": "native",
+      "evidence": "https://raw.githubusercontent.com/lancedb/lancedb/v0.41.0/python/python/lancedb/query.py",
+      "observation": null,
+      "qualification": "Pinned query builders expose explain_plan and analyze_plan diagnostics. Embedded process and disk telemetry are collected by the harness, not a managed server dashboard."
+    },
+    {
+      "engine": "opensearch",
+      "capability": "native_bm25",
+      "classification": "native",
+      "evidence": "https://docs.opensearch.org/latest/search-plugins/keyword-search/",
+      "observation": "results/opensearch-quality.csv",
+      "qualification": "OpenSearch 3.x uses Lucene BM25 by default. The shared title-and-brand lexical path was measured; no best-tuned native quality claim.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "stemming",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/fts",
+      "observation": null,
+      "qualification": "Language-aware stemming is configurable for supported tokenizers. The shared benchmark explicitly disables it and pins its tokenizer; supported capability is not an optimized relevance result.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "vespa",
+      "capability": "synonyms",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/linguistics/query-rewriting.html",
+      "observation": null,
+      "qualification": "Semantic rules and the EQUIV query operator support controlled synonym expansion. Rules/dictionaries must be supplied by the application; this was not enabled in the shared quality profile.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "weaviate",
+      "capability": "per_field_boosts",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/weaviate/search/bm25",
+      "observation": "results/weaviate-operations-fixture.json",
+      "qualification": "The two-document fixture verified weighted multi-field BM25. This observation does not independently establish the engine internals of shared-statistic BM25F.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "weaviate",
+      "capability": "business_boost",
+      "classification": "native",
+      "evidence": "https://docs.weaviate.io/weaviate/search/boost",
+      "observation": null,
+      "qualification": "Boost, documented since 1.38, rescales and blends property/filter/decay signals over a retrieved candidate pool. It cannot recover a document outside that pool. No boost performance or relevance measurement was run.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "postgres",
+      "capability": "business_boost",
+      "classification": "native",
+      "evidence": "src/postgres_operations.py",
+      "observation": "results/postgres-operations-fixture.json",
+      "qualification": "The two-document fixture verified ordering with a synthetic numeric SQL expression. This is SQL composition, not a managed rank-profile API or evidence of real business relevance.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "postgres",
+      "capability": "multiple_vector_fields",
+      "classification": "native",
+      "evidence": "src/postgres_operations.py",
+      "observation": "results/postgres-operations-fixture.json",
+      "qualification": "Added and backfilled a second vector column while retaining the first in a two-document SQL fixture. No full-catalog model migration was timed.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "postgres",
+      "capability": "blue_green_alias",
+      "classification": "native",
+      "evidence": "src/postgres_operations.py",
+      "observation": "results/postgres-operations-fixture.json",
+      "qualification": "Transactional read-view replacement was demonstrated; writes target concrete tables. This is a PostgreSQL view/transaction workflow, not a collection-alias API or a concurrent availability guarantee.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "pinecone",
+      "capability": "full_result_facets",
+      "classification": "client-side",
+      "evidence": "src/serve.py",
+      "observation": "results/pinecone-facets.csv",
+      "qualification": "The tested pipeline maintains an exact client-side canonical lexical/filter mirror for full-result brand, color and synthetic ranges. Its maintenance is included in writes. This classification describes the study path, not every future provider aggregation capability.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "milvus",
+      "capability": "observability",
+      "classification": "native",
+      "evidence": "https://milvus.io/docs/monitor.md",
+      "observation": null,
+      "qualification": "Component metrics are exposed for Prometheus, with documented monitoring/dashboard setup. The study uses standalone deployment and harness telemetry; no production alerting or monitoring reliability experiment.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "qdrant",
+      "capability": "per_field_boosts",
+      "classification": "native",
+      "evidence": "https://qdrant.tech/documentation/search/search-relevance/",
+      "observation": null,
+      "qualification": "Formula rescoring combines separately retrieved field scores with field-specific multipliers and missing-score defaults. This is candidate rescoring over field BM25 branches, not proof of pooled-statistic BM25F; not enabled in the common profile.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "vespa",
+      "capability": "native_fusion",
+      "classification": "native",
+      "evidence": "https://docs.vespa.ai/en/ranking/phased-ranking.html",
+      "observation": null,
+      "qualification": "Global-phase expressions provide linear normalization and reciprocal-rank fusion over the hits reaching that phase. First-phase candidate selection still bounds coverage. Full-corpus results use the common client fusion instead; no optimized native-fusion timing is inferred.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "pinecone",
+      "capability": "native_fusion",
+      "classification": "client-side",
+      "evidence": "https://docs.pinecone.io/guides/search/reciprocal-rank-fusion",
+      "observation": null,
+      "qualification": "The Documents API guide explicitly combines separate BM25 and dense searches with client-side RRF. This describes the selected document-index path; legacy dense/sparse hybrid scoring is a separate interface.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "lancedb",
+      "capability": "native_fusion",
+      "classification": "client-side",
+      "evidence": "https://raw.githubusercontent.com/lancedb/lancedb/v0.41.0/python/python/lancedb/rerankers/rrf.py",
+      "observation": null,
+      "qualification": "The built-in Python RRFReranker merges vector and full-text results in the embedded application process; the hybrid query API uses it by default. The study runs the shared client fusion for consistent semantics, not a distinct remote fusion service.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "postgres",
+      "capability": "native_fusion",
+      "classification": "client-side",
+      "evidence": "src/serve.py",
+      "observation": "results/postgres-quality.csv",
+      "qualification": "The selected PostgreSQL 19 plus pgvector and external-BM25 stack combines branches using the shared application fusion. SQL expressions can compose native query results, but no PostgreSQL-native BM25 fusion implementation is evaluated here.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "turbopuffer",
+      "capability": "native_fusion",
+      "classification": "native",
+      "evidence": "https://turbopuffer.com/docs/query#reciprocal-rank-fusion",
+      "observation": "results/turbopuffer-operations-fixture.json",
+      "qualification": "Two synthetic documents, multi-query RRF with rank_constant=60 passed. Main corpus uses identical shared fusion for all engines.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "postgres",
+      "capability": "native_bm25",
+      "classification": "client-side",
+      "evidence": "https://github.com/paradedb/paradedb/releases/tag/v0.27.1",
+      "observation": null,
+      "qualification": "Current pg_search prebuilt packages stop at PostgreSQL 18; selected PostgreSQL 19 track uses shared external BM25. This is a stack compatibility choice, not a claim that PostgreSQL lacks BM25 extensions.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "pinecone",
+      "capability": "replication_and_scaling",
+      "classification": "native",
+      "evidence": "https://docs.pinecone.io/guides/get-started/architecture",
+      "observation": null,
+      "qualification": "Managed object-storage architecture separates indexing and query execution and describes independent scaling. Physical replica placement and failover were not exercised; no claim that contention can never affect latency.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "lancedb",
+      "capability": "replication_and_scaling",
+      "classification": "absent",
+      "evidence": "https://docs.lancedb.com/oss/v0-41-0/basics/embedded-vs-enterprise.md",
+      "observation": null,
+      "qualification": "Absent as a managed or distributed serving cluster in the selected Embedded product. Application replication and the separately scoped Enterprise service are different deployment options; object-store durability alone is not serving HA.",
+      "checked_date": "2026-11-30"
+    },
+    {
+      "engine": "vespa",
+      "capability": "blue_green_alias",
+      "classification": "client-side",
+      "evidence": "src/vespa_operations.py",
+      "observation": "results/vespa-operations-fixture.json",
+      "qualification": "The fixture deploys a second document type, refeeds two synthetic documents, and explicitly changes the queried source. Application routing supplies the switch; no atomic collection-alias API or concurrent availability guarantee is demonstrated.",
+      "checked_date": "2026-11-30"
+    }
+  ]
+}

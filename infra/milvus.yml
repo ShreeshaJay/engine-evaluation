@@ -1,0 +1,44 @@
+# Adapted from the v3.0.6 release compose; its stale v3.0.5 image is corrected.
+version: '3.5'
+services:
+  volume-init:
+    image: milvusdb/milvus:v3.0.6
+    user: '0:0'
+    network_mode: none
+    restart: 'no'
+    entrypoint: ['/bin/sh','-c']
+    command: ['chown -R $$(id -u milvus):$$(id -g milvus) /var/lib/milvus']
+    volumes: ['/data/engine-evaluation/milvus/standalone:/var/lib/milvus']
+    labels: {experiment: engine-eval}
+  etcd:
+    container_name: eng-milvus-etcd
+    image: quay.io/coreos/etcd:v3.5.25
+    environment:
+      ETCD_AUTO_COMPACTION_MODE: revision
+      ETCD_AUTO_COMPACTION_RETENTION: '1000'
+      ETCD_QUOTA_BACKEND_BYTES: '4294967296'
+      ETCD_SNAPSHOT_COUNT: '50000'
+    command: etcd -advertise-client-urls=http://etcd:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    volumes: ['/data/engine-evaluation/milvus/etcd:/etcd']
+    labels: {experiment: engine-eval}
+  minio:
+    container_name: eng-milvus-minio
+    image: milvusdb/minio:RELEASE.2024-12-18T13-15-44Z
+    # Upstream disposable local-service defaults; no public or host MinIO port.
+    environment: {MINIO_ACCESS_KEY: minioadmin, MINIO_SECRET_KEY: minioadmin}
+    command: minio server /minio_data --console-address ':9001'
+    volumes: ['/data/engine-evaluation/milvus/minio:/minio_data']
+    labels: {experiment: engine-eval}
+  standalone:
+    container_name: eng-milvus
+    image: milvusdb/milvus:v3.0.6
+    command: ['milvus','run','standalone']
+    security_opt: ['seccomp:unconfined']
+    environment: {MINIO_REGION: us-east-1, ETCD_ENDPOINTS: 'etcd:2379', MINIO_ADDRESS: 'minio:9000'}
+    volumes: ['/data/engine-evaluation/milvus/standalone:/var/lib/milvus']
+    ports: ['127.0.0.1:19530:19530','127.0.0.1:9091:9091']
+    depends_on:
+      volume-init: {condition: service_completed_successfully}
+      etcd: {condition: service_started}
+      minio: {condition: service_started}
+    labels: {experiment: engine-eval}

@@ -1,0 +1,29 @@
+image:
+  tag: 1.41.0
+replicas: 1
+storage:
+  size: 200Gi
+  storageClassName: eng-eval-pd-ssd
+service:
+  type: ClusterIP
+grpcService:
+  type: ClusterIP
+initContainers:
+  sysctlInitContainer:
+    enabled: false
+authentication:
+  anonymous_access:
+    enabled: true
+env:
+  CLUSTER_HOSTNAME: weaviate-0
+  ENABLE_MODULES: reranker-transformers
+  RERANKER_INFERENCE_API: http://reranker.example.invalid:8098
+  ASYNC_INDEXING: "false"
+  AUTOSCHEMA_ENABLED: "false"
+  DISABLE_TELEMETRY: "true"
+  DISABLE_GRAPHQL: "true"
+  GOMEMLIMIT: 24GiB
+modules:
+  default_vectorizer_module: none
+  reranker-transformers:
+    enabled: false

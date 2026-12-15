@@ -1,0 +1,59 @@
+{
+  "checked_date": "2026-11-26",
+  "currency": "USD",
+  "basis": "Public list prices, no trial credits, discounts or taxes",
+  "gcp": {
+    "region": "us-central1",
+    "n2_standard_8_per_hour": 0.388472,
+    "pd_ssd_gib_hour": 0.000232877,
+    "n2_standard_4_per_hour": 0.194236,
+    "pd_balanced_gib_hour": 0.000136986,
+    "external_ipv4_per_hour": 0.005,
+    "sources": [
+      "https://cloud.google.com/products/compute/pricing/general-purpose?hl=en",
+      "https://cloud.google.com/compute/disks-image-pricing",
+      "https://cloud.google.com/vpc/network-pricing"
+    ],
+    "supplementary_us_east4": {
+      "n2_standard_4_per_hour": 0.218756,
+      "pd_balanced_gib_hour": 0.000150685,
+      "external_ipv4_per_hour": 0.005,
+      "configured_50_gib_client_total_hour": 0.23129025,
+      "sources": [
+        "https://cloud.google.com/products/compute/pricing/general-purpose?hl=en",
+        "https://cloud.google.com/compute/disks-image-pricing",
+        "https://cloud.google.com/vpc/network-pricing"
+      ],
+      "verification": "Official embedded regional tables selected by explicit Northern Virginia label and hourly default rate; 2026-11-26 PST"
+    }
+  },
+  "pinecone": {
+    "plan": "Standard",
+    "region": "gcp/us-central1",
+    "read_per_million_ru": 16,
+    "write_per_million_wu": 4,
+    "storage_gb_month": 0.33,
+    "monthly_minimum": 50,
+    "egress_gb": 0.1,
+    "included_monthly_egress_gb": 100,
+    "bge_rerank_per_thousand_requests": 2,
+    "source": "https://www.pinecone.io/pricing/?plan=standard&provider=aws&plans=database&scrollTo=product-pricing-modal-section",
+    "verification": "Public Database On-Demand Pricing dialog, Standard tab, GCP us-central1 row; observed 2026-11-27 02:04 UTC. URL provider parameter is aws but the dialog lists all cloud/region rows.",
+    "admission_note": "Durable budget meter deliberately retains higher $20/M RU and $4.50/M WU ceilings. Report arithmetic uses the verified regional rates."
+  },
+  "turbopuffer": {
+    "plan": "Launch",
+    "region": "gcp-us-east4",
+    "monthly_minimum": 16,
+    "storage_gb_month_upper": 0.33,
+    "write_gb_upper": 2,
+    "query_pb_upper": 1,
+    "returned_gb": 0.1,
+    "rerank_lite_million_input_tokens": 0.02,
+    "sources": [
+      "https://turbopuffer.com/pricing",
+      "https://turbopuffer.com/docs/reranking"
+    ],
+    "qualification": "Use reported billable bytes and actual tier arithmetic when available. Upper rates ignore discounts; the minimum is a floor, not an additive charge."
+  }
+}

@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: eng-eval-weaviate
+  labels: {experiment: engine-eval}
+spec:
+  capacity: {storage: 200Gi}
+  volumeMode: Filesystem
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: eng-eval-pd-ssd
+  claimRef:
+    namespace: eng-eval
+    name: weaviate-data-weaviate-0
+  # Uses the existing 250 GiB VM pd-ssd. This does not allocate another disk.
+  hostPath:
+    path: /data/engine-evaluation/weaviate
+    type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: eng-weaviate-client
+  namespace: eng-eval
+  labels: {experiment: engine-eval}
+spec:
+  type: ClusterIP
+  selector: {app: weaviate}
+  ports:
+    - {name: http, port: 8080, targetPort: 8080}
+    - {name: grpc, port: 50051, targetPort: 50051}

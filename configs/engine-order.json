@@ -1,0 +1,27 @@
+{
+  "seed": 20261126,
+  "algorithm": "Python random.Random(seed).shuffle over the listed original order",
+  "original_order": [
+    "vespa",
+    "qdrant",
+    "weaviate",
+    "milvus",
+    "lancedb",
+    "postgres",
+    "turbopuffer",
+    "pinecone"
+  ],
+  "execution_order": [
+    "opensearch",
+    "turbopuffer",
+    "weaviate",
+    "qdrant",
+    "postgres",
+    "lancedb",
+    "vespa",
+    "milvus",
+    "pinecone"
+  ],
+  "frozen_before": "any non-OpenSearch full-corpus engine results",
+  "reference_engine_first": true
+}

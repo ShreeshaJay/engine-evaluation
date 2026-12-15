@@ -1,0 +1,189 @@
+{
+  "lancedb": {
+    "index": {
+      "backend": "lancedb",
+      "cache_scope": "one shared LanceDB Session per process; independent connection/table handles",
+      "dim": 768,
+      "ef_construction": 128,
+      "engine_version": "0.41.0",
+      "facet_track": "external exact sidecar",
+      "index": "eng_esci",
+      "index_cache_size_bytes": 6442450944,
+      "index_type": "IVF_HNSW_FLAT",
+      "m": 16,
+      "metadata_cache_size_bytes": 1073741824,
+      "metric": "ip",
+      "nprobes": 16,
+      "num_partitions": 16,
+      "quantization": "none",
+      "read_consistency_interval_seconds": 0,
+      "storage": "local pd-ssd"
+    },
+    "linear_weight_lexical": 0.25
+  },
+  "milvus": {
+    "index": {
+      "backend": "milvus",
+      "consistency": "Bounded",
+      "dim": 768,
+      "ef_construction": 128,
+      "engine_version": "3.0.6",
+      "facet_track": "external exact sidecar",
+      "index": "eng_esci",
+      "m": 16,
+      "metric": "ip",
+      "native_bm25": {
+        "analyzer": "standard",
+        "b": 0.75,
+        "k1": 1.2
+      },
+      "quantization": "none",
+      "sdk": "pymilvus 3.0.3",
+      "shards": 1
+    },
+    "linear_weight_lexical": 0.25
+  },
+  "opensearch": {
+    "index": {
+      "backend": "opensearch",
+      "dim": 768,
+      "ef_construction": 128,
+      "engine_version": "3.10.1",
+      "index": "eng-esci",
+      "m": 16,
+      "metric": "ip",
+      "quantization": "none",
+      "replicas": 0,
+      "shards": 1
+    },
+    "linear_weight_lexical": 0.25
+  },
+  "pinecone": {
+    "index": {
+      "api_version": "2026-07",
+      "backend": "pinecone",
+      "dim": 768,
+      "engine_version": "managed opaque",
+      "index": "eng-esci-20261126",
+      "metric": "ip",
+      "quantization": "provider controlled; not exposed"
+    },
+    "linear_weight_lexical": 0.5
+  },
+  "postgres": {
+    "index": {
+      "backend": "postgres",
+      "dim": 768,
+      "ef_construction": 128,
+      "engine_version": "PostgreSQL 19.0; pgvector 0.8.7",
+      "external_bm25": true,
+      "index": "eng_esci",
+      "iterative_scan": "strict_order",
+      "m": 16,
+      "max_scan_tuples": 200000,
+      "metric": "ip",
+      "quantization": "none"
+    },
+    "linear_weight_lexical": 0.5
+  },
+  "qdrant": {
+    "index": {
+      "backend": "qdrant",
+      "dim": 768,
+      "ef_construction": 128,
+      "engine_version": "1.20.2",
+      "external_bm25": false,
+      "index": "eng-esci",
+      "m": 16,
+      "metric": "ip",
+      "native_bm25": {
+        "b": 0.75,
+        "k": 1.2,
+        "stemming": false,
+        "stopwords": false,
+        "tokenizer": "word"
+      },
+      "payload_storage": "disk with indexed fields",
+      "quantization": "none",
+      "replicas": 1,
+      "shards": 1,
+      "vector_storage": "RAM"
+    },
+    "linear_weight_lexical": 0.25
+  },
+  "turbopuffer": {
+    "index": {
+      "api_version": "v2",
+      "backend": "turbopuffer",
+      "consistency": "strong (provider default)",
+      "dim": 768,
+      "engine_version": "managed opaque",
+      "index": "eng-esci-20261126",
+      "logical_namespace_limit_gb": 5,
+      "metric": "ip",
+      "native_bm25": {
+        "ascii_folding": false,
+        "b": 0.75,
+        "case_sensitive": false,
+        "k1": 1.2,
+        "k3": 8.0,
+        "language": "english",
+        "max_token_length": 254,
+        "remove_stopwords": false,
+        "stemming": false,
+        "tokenizer": "word_v4"
+      },
+      "quantization": "provider controlled; not exposed",
+      "vector_input_dtype": "float32 values serialized as JSON"
+    },
+    "linear_weight_lexical": 0.5
+  },
+  "vespa": {
+    "index": {
+      "backend": "vespa",
+      "categorical_matching": "exact, case-sensitive",
+      "dim": 768,
+      "distance": "prenormalized-angular",
+      "ef_construction": 128,
+      "engine_version": "8.788.13",
+      "explore_additional_hits": 12700,
+      "facet_enumeration_max": 300000,
+      "feed_concurrency": 8,
+      "grouping_global_max_groups": 600002,
+      "index": "product",
+      "m": 16,
+      "metric": "ip",
+      "onnx_execution_mode": "sequential",
+      "onnx_interop_threads": 1,
+      "onnx_intraop_threads": 4,
+      "pretokenized_document_tokens": 512,
+      "quantization": "none",
+      "rerank_location": "inside engine ONNX global phase"
+    },
+    "linear_weight_lexical": 0.25
+  },
+  "weaviate": {
+    "index": {
+      "async_indexing": false,
+      "backend": "weaviate",
+      "dim": 768,
+      "ef_construction": 128,
+      "engine_version": "1.41.0",
+      "filter_strategy": "acorn",
+      "index": "EngEsci",
+      "m": 16,
+      "metric": "ip",
+      "native_bm25": {
+        "b": 0.75,
+        "k1": 1.2,
+        "stopwords": "none",
+        "tokenization": "word"
+      },
+      "quantization": "disabled explicitly",
+      "replication_factor": 1,
+      "sdk": "weaviate-client 4.25.0",
+      "shards": 1
+    },
+    "linear_weight_lexical": 0.25
+  }
+}

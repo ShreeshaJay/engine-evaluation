@@ -1,0 +1,11 @@
+{
+  "lancedb": 800,
+  "milvus": 1600,
+  "opensearch": 1600,
+  "pinecone": 100,
+  "postgres": 1000,
+  "qdrant": 800,
+  "turbopuffer": 100,
+  "vespa": 12800,
+  "weaviate": 12800
+}

@@ -1,0 +1,88 @@
+schema product {
+  document product {
+    field product_id type string { indexing: attribute | summary
+      attribute: fast-search
+      match { exact
+        cased
+      }
+    }
+    field text type string { indexing: index | summary
+      index: enable-bm25
+      stemming: none
+    }
+    field brand type string { indexing: attribute | summary
+      attribute: fast-search
+      match { exact
+        cased
+      }
+    }
+    field color type string { indexing: attribute | summary
+      attribute: fast-search
+      match { exact
+        cased
+      }
+    }
+    field brand_practical type string { indexing: attribute | summary
+      attribute: fast-search
+      match { exact
+        cased
+      }
+    }
+    field color_practical type string { indexing: attribute | summary
+      attribute: fast-search
+      match { exact
+        cased
+      }
+    }
+    field synthetic_value type long { indexing: attribute | summary
+      attribute: fast-search
+    }
+    field synthetic_in_stock type bool { indexing: attribute | summary }
+    field lexical_tokens type array<string> { indexing: attribute
+      attribute: fast-search
+      match { exact
+        cased
+      }
+    }
+    field vector type tensor<float>(x[768]) {
+      indexing: attribute | index
+      attribute { distance-metric: prenormalized-angular }
+      index { hnsw {
+        max-links-per-node: 16
+        neighbors-to-explore-at-insert: 128
+      } }
+    }
+    field doc_tokens type tensor<float>(d0[512]) { indexing: attribute }
+  }
+  fieldset default { fields: text }
+  rank-profile lexical {
+    first-phase { expression: bm25(text) }
+    rank-properties { bm25(text).k1: 1.2
+      bm25(text).b: 0.75
+    }
+  }
+  rank-profile dense {
+    inputs { query(q) tensor<float>(x[768]) }
+    first-phase { expression: reduce(query(q)*attribute(vector),sum) }
+  }
+  rank-profile rerank inherits lexical {
+    inputs { query(q_tokens) tensor<float>(d0[512]) }
+    onnx-model cross_encoder {
+      file: models/model.onnx
+      intraop-threads: 4
+      interop-threads: 1
+      execution-mode: sequential
+      input input_ids: my_input_ids
+      input attention_mask: my_attention_mask
+      input token_type_ids: my_token_type_ids
+      output logits: logits
+    }
+    function my_input_ids() { expression: tokenInputIds(512,query(q_tokens),attribute(doc_tokens)) }
+    function my_attention_mask() { expression: tokenAttentionMask(512,query(q_tokens),attribute(doc_tokens)) }
+    function my_token_type_ids() { expression: tokenTypeIds(512,query(q_tokens),attribute(doc_tokens)) }
+    global-phase {
+      rerank-count: 100
+      expression: onnx(cross_encoder).logits{d0:0,d1:0}
+    }
+  }
+}
